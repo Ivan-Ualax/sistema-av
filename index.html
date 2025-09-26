@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Emissão de Vias de Produtos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Menu</h2>
+    <a href="#cadastro">Cadastrar Produto</a>
+    <a href="#preview">Pré-visualização</a>
+    <a href="#historico">Histórico</a>
+    <a href="#config">Configurações</a>
+  </aside>
+
+  <div class="main-content">
+    <header>
+      <h1>Sistema de Emissão de Vias</h1>
+      <button>Usuário / Logout</button>
+    </header>
+
+    <main>
+      <!-- Resumo -->
+      <div class="card-grid">
+        <div class="card">
+          <h3>Total de Produtos</h3>
+          <p id="totalProdutos">0</p>
+        </div>
+        <div class="card">
+          <h3>Vias Emitidas</h3>
+          <p id="totalVias">0</p>
+        </div>
+      </div>
+
+      <!-- Cadastro de Produto -->
+      <section id="cadastro" class="section">
+        <h2>Cadastrar Produto</h2>
+        <form id="productForm">
+          <label for="barcode">Código de Barras:</label>
+          <input type="text" id="barcode" placeholder="Escaneie ou digite">
+
+          <label for="nome">Nome do Produto:</label>
+          <input type="text" id="nome" required>
+
+          <label for="quantidade">Quantidade:</label>
+          <input type="number" id="quantidade" required>
+
+          <label for="observacao">Observação:</label>
+          <input type="text" id="observacao">
+
+          <button type="submit">Adicionar Produto</button>
+        </form>
+      </section>
+
+      <!-- Gerar Código de Barras -->
+      <section id="gerador" class="section">
+        <h2>Gerar Código de Barras</h2>
+        <label for="generateCode">Digite um valor:</label>
+        <input type="text" id="generateCode">
+
+        <label for="nomeCodigo">Nome do Produto:</label>
+        <input type="text" id="nomeCodigo">
+
+        <label for="quantidadeCodigo">Quantidade:</label>
+        <input type="number" id="quantidadeCodigo">
+
+        <button onclick="gerarCodigo()">Gerar</button>
+        <svg id="barcodePreview"></svg>
+        <div id="barcodeInfo"></div>
+      </section>
+
+      <!-- Pré-visualização -->
+      <section id="preview" class="section">
+        <h2>Pré-visualização</h2>
+        <table id="previewTable">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Qtd</th>
+              <th>Obs</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id="emitirVia">Emitir Via</button>
+        <button id="exportarExcel">Exportar Excel</button>
+      </section>
+
+      <!-- Histórico -->
+      <section id="historico" class="section">
+        <h2>Histórico</h2>
+        <input type="text" id="filtroHistorico" placeholder="Buscar...">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Qtd</th>
+              <th>Obs</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
